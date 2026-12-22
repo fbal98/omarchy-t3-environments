@@ -1,0 +1,12 @@
+#!/bin/bash
+# Runs t3-env.mjs with T3 Code's bundled Node, or with node if T3 Code is not found.
+script="$(dirname "$(readlink -f "$0")")/t3-env.mjs"
+app="${T3_ENV_APP:-}"
+if [[ -z $app && -r $HOME/.t3/bin/t3 ]]; then
+  app=$(sed -n "s/^app='\(.*\)'$/\1/p" "$HOME/.t3/bin/t3" | head -1)
+fi
+[[ -x $app ]] || app=$(command -v node) || {
+  echo '{"ok":false,"code":"helper","message":"T3 Code was not found. Set appBinary in the widget settings."}'
+  exit 1
+}
+ELECTRON_RUN_AS_NODE=1 exec "$app" "$script" "$@"

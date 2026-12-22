@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.fbal98.t3-environments",
+  "name": "T3 Environments",
+  "version": "1.0.0",
+  "author": "fbal98",
+  "license": "MIT",
+  "description": "Switch T3 Code environments on and off from the bar.",
+  "homepage": "https://github.com/fbal98/omarchy-t3-environments",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Main.qml"
+  },
+  "barWidget": {
+    "displayName": "T3 Environments",
+    "category": "Development",
+    "description": "Matrix of T3 Code environments with on/off switches.",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {},
+    "schema": [
+      {
+        "key": "appBinary",
+        "type": "string",
+        "label": "T3 Code binary",
+        "defaultValue": "",
+        "description": "Optional. Detected automatically from the t3 command when empty."
+      }
+    ]
+  }
+}
